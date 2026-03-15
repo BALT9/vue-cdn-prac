@@ -1,0 +1,40 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Vue App</title>
+</head>
+<body>
+
+    <div id="app">
+        <h1>{{ message }}</h1>
+        <input v-model="message" placeholder="Escribe algo">
+
+        <h2>Descripcion</h2>
+        <input v-model="description" placeholder="Descripcion">
+
+        <p>Nombre: {{name}}</p>
+    </div>
+
+    <script src="https://unpkg.com/vue@3/dist/vue.global.js"></script>
+
+    <script>
+        const { createApp, ref } = Vue;
+        createApp({
+            setup() {
+
+                const name = ref("Willy");
+
+                return {
+                    message: '¡Hola desde Vue.js, Bienvenido!',
+                    description: 'Escribe tu mensaje...',
+                    name: name
+                };
+            }
+            
+        }).mount('#app');
+    </script>
+
+</body>
+</html>
